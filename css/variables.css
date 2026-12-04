@@ -1,0 +1,68 @@
+:root {
+  /* Fonts */
+  --font-display: "Pixelify Sans", ui-monospace, monospace;
+  --font-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+
+  /* Emerald accent */
+  --accent: #10b981;
+  --accent-hover: #34d399;
+  --accent-strong: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+  --accent-glow: rgba(16, 185, 129, 0.25);
+
+  /* Add these inside :root */
+  --danger: #ef4444;
+  --danger-hover: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.12);
+  --danger-glow: rgba(239, 68, 68, 0.25);
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  /* Spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  /* Layout */
+  --max-width: 1000px;
+  --header-height: 64px;
+
+  /* Motion */
+  --transition: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0a0f0d;
+  --bg-elev: #111a15;
+  --bg-elev-2: #16221c;
+  --border: #1e2a23;
+  --border-strong: #2b3a32;
+  --text: #e8f0ec;
+  --text-muted: #8fa39a;
+  --text-dim: #5c6d66;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7faf8;
+  --bg-elev: #ffffff;
+  --bg-elev-2: #eef4f1;
+  --border: #e0e8e3;
+  --border-strong: #c5d3ca;
+  --text: #0a0f0d;
+  --text-muted: #4a5a53;
+  --text-dim: #7a8a82;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 16px rgba(0, 0, 0, 0.06);
+}

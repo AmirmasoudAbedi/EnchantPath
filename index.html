@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <!-- Primary SEO -->
+    <title>EnchantPath — Minecraft Enchantment Ordering</title>
+    <meta
+      name="description"
+      content="Find the most XP-efficient way to combine enchantments on a Minecraft anvil. Calculate the optimal order for books and items to save levels and bypass the 'Too Expensive' limit."
+    />
+    <meta
+      name="keywords"
+      content="minecraft, enchantment order, anvil calculator, minecraft optimizer, xp calculator, enchant path, anvil too expensive, minecraft tools"
+    />
+    <meta name="author" content="EnchantPath" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://enchantpath.com/" />
+
+    <!-- Favicon (Inline SVG matching your logo) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2310b981'/%3E%3Cpath d='M 32 20 v 6 a 6 6 0 0 1 -6 6 h -6 v -12 z' fill='%23059669'/%3E%3Crect x='5' y='5' width='8' height='8' rx='1' fill='%2334d399'/%3E%3C/svg%3E"
+    />
+
+    <!-- Open Graph / Facebook / Discord -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://enchantpath.com/" />
+    <meta
+      property="og:title"
+      content="EnchantPath — Minecraft Enchantment Ordering"
+    />
+    <meta
+      property="og:description"
+      content="Find the most XP-efficient way to combine enchantments on a Minecraft anvil. Calculate the optimal order to save levels and bypass the 'Too Expensive' limit."
+    />
+    <!-- You should create a nice 1200x630 image for this later -->
+    <meta
+      property="og:image"
+      content="https://enchantpath.com/assets/images/og-image.png"
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="EnchantPath — Minecraft Enchantment Ordering"
+    />
+    <meta
+      name="twitter:description"
+      content="Find the most XP-efficient way to combine enchantments on a Minecraft anvil."
+    />
+    <meta
+      name="twitter:image"
+      content="https://enchantpath.com/assets/images/og-image.png"
+    />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "EnchantPath",
+        "url": "https://enchantpath.com/",
+        "description": "Find the most XP-efficient way to combine enchantments on a Minecraft anvil.",
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Any",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Pixelify+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Feather icons (CDN) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="./" class="brand" aria-label="EnchantPath Home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">EnchantPath</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Site Navigation">
+          <button
+            class="theme-toggle"
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+          >
+            <div class="theme-toggle-track">
+              <div class="theme-toggle-thumb"></div>
+              <i data-feather="sun" class="theme-icon sun-icon"></i>
+              <i data-feather="moon" class="theme-icon moon-icon"></i>
+            </div>
+          </button>
+          <a
+            class="icon-btn"
+            href="https://github.com/yourusername/enchantpath"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub repository"
+          >
+            <i data-feather="github"></i>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero container">
+        <h1 class="hero-title">EnchantPath</h1>
+        <p class="hero-tagline">
+          Find the most XP-efficient way to combine enchantments on an anvil.
+        </p>
+      </section>
+
+      <section
+        class="container panel"
+        id="item-section"
+        aria-labelledby="item-label"
+      >
+        <h2 class="panel-title" id="item-label">Choose an item</h2>
+        <div id="item-select-mount"></div>
+      </section>
+
+      <section
+        class="container panel"
+        id="enchants-section"
+        hidden
+        aria-labelledby="enchants-label"
+      >
+        <h2 class="panel-title" id="enchants-label">Select enchantments</h2>
+
+        <div class="table-container">
+          <table id="enchants-table">
+            <tbody>
+              <!-- Rows injected by JS -->
+            </tbody>
+          </table>
+        </div>
+
+        <div class="toolbar">
+          <div class="filters">
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-incompatible" />
+              <span>Allow incompatible</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" id="filter-many" />
+              <span>Allow &gt; 10 enchantments</span>
+            </label>
+          </div>
+
+          <button id="calculate-btn" class="primary-btn" type="button" disabled>
+            <i data-feather="zap"></i>
+            Calculate Optimal Path
+          </button>
+        </div>
+      </section>
+
+      <!-- Added aria-live="polite" so screen readers announce when the solution appears -->
+      <section
+        class="container panel"
+        id="solution-section"
+        hidden
+        aria-live="polite"
+      >
+        <div class="solution-header" id="solution-header">
+          <h2 class="panel-title">Optimal Path</h2>
+          <div class="total-cost" id="total-cost-display">0 Levels</div>
+        </div>
+
+        <div id="solution-error" class="error-box" hidden>
+          <i data-feather="alert-triangle" class="error-icon"></i>
+          <div class="error-title">Too Expensive!</div>
+          <div class="error-message" id="error-message-text"></div>
+        </div>
+
+        <ol class="solution-steps" id="solution-steps">
+          <!-- Steps injected here -->
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <p>
+          Built with inspiration from
+          <a
+            href="https://github.com/iamcal/enchant-order"
+            target="_blank"
+            rel="noopener noreferrer"
+            >enchant-order</a
+          >. Not affiliated with Mojang.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
