@@ -21,7 +21,7 @@ EnchantPath uses ES Modules (`import`/`export`) and Web Workers, so it must be s
 1. **Clone the repository:**
 
    ```bash
-   git clone https://github.com/yourusername/enchantpath.git
+   git clone https://github.com/AmirmasoudAbedi/enchantpath.git
    cd enchantpath
    ```
 
